@@ -1,0 +1,134 @@
+/* Header.css - basic header styling */
+
+:root {
+    --bg: #ffffff;
+    --accent: #2b6cb0;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+/* Container */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 10;
+}
+
+/* Brand / logo */
+.header .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Optional small logo icon */
+.header .logo .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #7dd3fc, #60a5fa);
+    display: inline-block;
+}
+
+/* Navigation */
+.header .nav {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.header .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: background 120ms ease, color 120ms ease;
+}
+
+.header .nav a:hover,
+.header .nav a:focus {
+    background: #f3f4f6;
+    color: #111827;
+    outline: none;
+}
+
+/* Search */
+.header .search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header .search input[type="search"] {
+    min-width: 180px;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #fff;
+}
+
+/* Actions (buttons) */
+.header .actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.header .btn {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 120ms ease, transform 80ms ease;
+}
+
+.header .btn.primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+
+.header .btn.primary:hover { transform: translateY(-1px); }
+
+.header .btn.ghost {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .header .nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.4rem;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+
+    .header .search input[type="search"] {
+        min-width: 120px;
+    }
+}
+
